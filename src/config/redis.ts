@@ -5,11 +5,16 @@ import { env } from './env';
  * Redis connection configuration for ioredis.
  * Used by both the cache layer and BullMQ workers.
  */
-export const redisConfig = {
+export const redisConfig: any = {
   host: env.REDIS_HOST,
   port: env.REDIS_PORT,
+  password: env.REDIS_PASSWORD || undefined,
   maxRetriesPerRequest: null, // Required by BullMQ
 };
+
+if (env.REDIS_PASSWORD || (env.REDIS_HOST && !['localhost', '127.0.0.1', 'redis'].includes(env.REDIS_HOST))) {
+  redisConfig.tls = {};
+}
 
 /**
  * Singleton Redis client for caching and token storage.
