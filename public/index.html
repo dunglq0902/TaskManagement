@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Pro | Enterprise Task Management</title>
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Background Glow Accents -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-square-check"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">TaskFlow</span>
+          <span class="brand-badge">PRO</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="system-links">
+          <a href="/health" target="_blank" class="sys-link" title="Health Endpoint">
+            <i class="fa-solid fa-heart-pulse"></i> Health
+          </a>
+          <a href="/metrics" target="_blank" class="sys-link" title="Prometheus Metrics">
+            <i class="fa-solid fa-chart-line"></i> Metrics
+          </a>
+          <a href="http://localhost:3000" target="_blank" class="sys-link" title="Grafana Dashboard">
+            <i class="fa-solid fa-gauge-high"></i> Grafana
+          </a>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="btn-icon" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <!-- User Profile Badge (Hidden when logged out) -->
+        <div id="userProfileBadge" class="user-badge hidden">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-info">
+            <span class="user-name" id="userName">User</span>
+            <span class="user-role" id="userRole">USER</span>
+          </div>
+          <button id="logoutBtn" class="btn-logout" title="Log Out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    
+    <!-- AUTH SECTION (Show when unauthenticated) -->
+    <section id="authSection" class="auth-section">
+      <div class="auth-card glass-panel">
+        <div class="auth-header">
+          <h2>Welcome to TaskFlow</h2>
+          <p>Production-Ready High Performance Task Management</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="tabLoginBtn" class="auth-tab active">Log In</button>
+          <button id="tabRegisterBtn" class="auth-tab">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="loginEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+            <input type="email" id="loginEmail" placeholder="name@company.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Register Form (Hidden by default) -->
+        <form id="registerForm" class="auth-form hidden">
+          <div class="form-group">
+            <label for="regName"><i class="fa-solid fa-user"></i> Full Name</label>
+            <input type="text" id="regName" placeholder="Alex Johnson" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="regEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+            <input type="email" id="regEmail" placeholder="name@company.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="regPassword"><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="regPassword" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Create Account</span> <i class="fa-solid fa-user-plus"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION (Show when authenticated) -->
+    <section id="dashboardSection" class="dashboard-section hidden">
+      
+      <!-- Stats Overview Cards -->
+      <div class="stats-grid">
+        <div class="stat-card glass-panel" data-filter="ALL">
+          <div class="stat-icon icon-total"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="stat-details">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel" data-filter="TODO">
+          <div class="stat-icon icon-todo"><i class="fa-regular fa-circle-dot"></i></div>
+          <div class="stat-details">
+            <span class="stat-value" id="statTodo">0</span>
+            <span class="stat-label">To Do</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel" data-filter="DOING">
+          <div class="stat-icon icon-doing"><i class="fa-solid fa-spinner"></i></div>
+          <div class="stat-details">
+            <span class="stat-value" id="statDoing">0</span>
+            <span class="stat-label">In Progress</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel" data-filter="DONE">
+          <div class="stat-icon icon-done"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-details">
+            <span class="stat-value" id="statDone">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action & Filter Bar -->
+      <div class="toolbar glass-panel">
+        <div class="toolbar-search">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search tasks by title...">
+        </div>
+
+        <div class="toolbar-filters">
+          <div class="filter-group">
+            <label><i class="fa-solid fa-filter"></i> Status:</label>
+            <select id="statusFilter">
+              <option value="">All Statuses</option>
+              <option value="TODO">To Do</option>
+              <option value="DOING">In Progress</option>
+              <option value="DONE">Completed</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label><i class="fa-solid fa-flag"></i> Priority:</label>
+            <select id="priorityFilter">
+              <option value="">All Priorities</option>
+              <option value="1">P1 - Low</option>
+              <option value="2">P2 - Normal</option>
+              <option value="3">P3 - Medium</option>
+              <option value="4">P4 - High</option>
+              <option value="5">P5 - Urgent</option>
+            </select>
+          </div>
+
+          <button id="openCreateModalBtn" class="btn btn-accent">
+            <i class="fa-solid fa-plus"></i> <span>New Task</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Task Kanban Board -->
+      <div class="kanban-board">
+        <!-- TODO Column -->
+        <div class="kanban-column" id="colTodo" data-status="TODO">
+          <div class="column-header header-todo">
+            <div class="col-title">
+              <i class="fa-regular fa-circle-dot"></i>
+              <span>To Do</span>
+            </div>
+            <span class="col-count" id="countTodo">0</span>
+          </div>
+          <div class="column-list" id="listTodo">
+            <!-- Task cards injected dynamically -->
+          </div>
+        </div>
+
+        <!-- DOING Column -->
+        <div class="kanban-column" id="colDoing" data-status="DOING">
+          <div class="column-header header-doing">
+            <div class="col-title">
+              <i class="fa-solid fa-spinner fa-spin-pulse"></i>
+              <span>In Progress</span>
+            </div>
+            <span class="col-count" id="countDoing">0</span>
+          </div>
+          <div class="column-list" id="listDoing">
+            <!-- Task cards injected dynamically -->
+          </div>
+        </div>
+
+        <!-- DONE Column -->
+        <div class="kanban-column" id="colDone" data-status="DONE">
+          <div class="column-header header-done">
+            <div class="col-title">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Completed</span>
+            </div>
+            <span class="col-count" id="countDone">0</span>
+          </div>
+          <div class="column-list" id="listDone">
+            <!-- Task cards injected dynamically -->
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Pagination Controls -->
+      <div class="pagination-container glass-panel">
+        <div class="page-info">
+          Showing page <span id="currentPageNum">1</span> of <span id="totalPagesNum">1</span> (<span id="totalItemsNum">0</span> tasks)
+        </div>
+        <div class="page-buttons">
+          <button id="prevPageBtn" class="btn btn-secondary btn-sm" disabled>
+            <i class="fa-solid fa-chevron-left"></i> Previous
+          </button>
+          <span id="pageIndicator" class="page-badge">1</span>
+          <button id="nextPageBtn" class="btn btn-secondary btn-sm" disabled>
+            Next <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- TASK MODAL (Create / Edit / Bulk Create) -->
+  <div id="taskModal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle"><i class="fa-solid fa-circle-plus"></i> Create New Task</h3>
+        <button id="closeModalBtn" class="btn-icon"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Modal Tabs (Single vs Bulk) -->
+      <div id="modalTabsContainer" class="modal-tabs">
+        <button type="button" id="tabSingleBtn" class="modal-tab active">
+          <i class="fa-solid fa-file-pen"></i> Single Task
+        </button>
+        <button type="button" id="tabBulkBtn" class="modal-tab">
+          <i class="fa-solid fa-list-check"></i> Bulk Create (Đoạn văn bản)
+        </button>
+      </div>
+
+      <!-- Single Task Form -->
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        
+        <div class="form-group">
+          <label for="taskTitleInput">Task Title <span class="required">*</span></label>
+          <input type="text" id="taskTitleInput" placeholder="e.g. Design API Schema" required maxlength="255">
+        </div>
+
+        <div class="form-group">
+          <label for="taskDescInput">Description</label>
+          <textarea id="taskDescInput" rows="3" placeholder="Add detailed context or criteria..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label for="taskStatusInput">Status</label>
+            <select id="taskStatusInput">
+              <option value="TODO">To Do</option>
+              <option value="DOING">In Progress</option>
+              <option value="DONE">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group col-half">
+            <label for="taskPriorityInput">Priority (1-5)</label>
+            <select id="taskPriorityInput">
+              <option value="1">1 - Low</option>
+              <option value="2">2 - Normal</option>
+              <option value="3">3 - Medium</option>
+              <option value="4">4 - High</option>
+              <option value="5">5 - Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskDueDateInput">Due Date (Optional)</label>
+          <input type="datetime-local" id="taskDueDateInput">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="saveTaskBtn" class="btn btn-accent">Save Task</button>
+        </div>
+      </form>
+
+      <!-- Bulk Task Form (Hidden by default) -->
+      <form id="bulkTaskForm" class="hidden">
+        <div class="form-group">
+          <label for="bulkTaskTextInput">Danh sách công việc (Mỗi dòng 1 task) <span class="required">*</span></label>
+          <textarea id="bulkTaskTextInput" rows="6" placeholder="Nhập hoặc dán đoạn văn bản ở đây:&#10;Tạo UI Dashboard&#10;Viết API endpoints&#10;Viết Unit Tests..." required></textarea>
+          <div class="bulk-preview-badge" id="bulkPreviewBadge">
+            <i class="fa-solid fa-calculator"></i> <span id="bulkTaskCountText">0 công việc được phát hiện</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label for="bulkTaskStatusInput">Trạng thái mặc định</label>
+            <select id="bulkTaskStatusInput">
+              <option value="TODO">To Do</option>
+              <option value="DOING">In Progress</option>
+              <option value="DONE">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group col-half">
+            <label for="bulkTaskPriorityInput">Độ ưu tiên mặc định</label>
+            <select id="bulkTaskPriorityInput">
+              <option value="1">1 - Low</option>
+              <option value="2" selected>2 - Normal</option>
+              <option value="3">3 - Medium</option>
+              <option value="4">4 - High</option>
+              <option value="5">5 - Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelBulkModalBtn" class="btn btn-secondary">Hủy</button>
+          <button type="submit" id="saveBulkTaskBtn" class="btn btn-accent">
+            <i class="fa-solid fa-layer-group"></i> <span>Tạo công việc đồng loạt</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="/js/app.js"></script>
+</body>
+</html>

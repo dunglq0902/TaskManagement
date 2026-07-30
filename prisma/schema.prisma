@@ -1,0 +1,73 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TaskStatus {
+  TODO
+  DOING
+  DONE
+}
+
+model User {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  name          String?       @db.VarChar(100)
+  passwordHash  String        @map("password_hash")
+  role          Role          @default(USER)
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  tasks         Task[]
+  archivedTasks TaskArchive[]
+
+  @@map("users")
+}
+
+model Task {
+  id          String     @id @default(uuid())
+  title       String     @db.VarChar(255)
+  description String?    @db.Text
+  status      TaskStatus @default(TODO)
+  priority    Int        @default(1) // 1 to 5
+  dueDate     DateTime?  @map("due_date")
+  userId      String     @map("user_id")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("tasks")
+}
+
+model TaskArchive {
+  id          String     @id @default(uuid())
+  originalId  String     @map("original_id")
+  title       String     @db.VarChar(255)
+  description String?    @db.Text
+  status      TaskStatus
+  priority    Int
+  userId      String     @map("user_id")
+  archivedAt  DateTime   @default(now()) @map("archived_at")
+  createdAt   DateTime   @map("created_at")
+  updatedAt   DateTime   @map("updated_at")
+
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("tasks_archive")
+}

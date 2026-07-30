@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-07-30T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="overview-runtime" name="01 - Tổng Quan Runtime">
+    <mxGraphModel dx="1800" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="ov_title" value="Task Management API - Tổng quan luồng hoạt động runtime" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="850" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_note" value="Một request đi qua Express middleware, route, controller, service rồi tới PostgreSQL/Redis/BullMQ. Các job nền và observability chạy song song với API." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="1000" height="34" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ov_lane_client" value="Client / Browser" style="swimlane;html=1;whiteSpace=wrap;startSize=34;rounded=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="250" height="820" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_lane_api" value="Express API container" style="swimlane;html=1;whiteSpace=wrap;startSize=34;rounded=1;fillColor=#f8fafc;strokeColor=#64748b;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="330" y="110" width="410" height="820" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_lane_domain" value="Domain services" style="swimlane;html=1;whiteSpace=wrap;startSize=34;rounded=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="780" y="110" width="350" height="820" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_lane_infra" value="Infrastructure" style="swimlane;html=1;whiteSpace=wrap;startSize=34;rounded=1;fillColor=#fff7ed;strokeColor=#f97316;fontStyle=1;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="110" width="430" height="820" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ov_browser" value="public/index.html&lt;br&gt;TaskFlow Pro SPA&lt;br&gt;login/register/dashboard/kanban" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="65" y="170" width="200" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_localstorage" value="localStorage&lt;br&gt;access token&lt;br&gt;refresh token&lt;br&gt;user profile + theme" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#bfdbfe;strokeColor=#2563eb;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="75" y="280" width="180" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_spa_refresh" value="ApiClient.request()&lt;br&gt;gắn Authorization Bearer&lt;br&gt;nếu 401 thì POST /auth/refresh&lt;br&gt;retry request cũ hoặc logout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="60" y="400" width="210" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_static" value="Static assets&lt;br&gt;/css/styles.css&lt;br&gt;/js/app.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#38bdf8;fontColor=#0c4a6e;" vertex="1" parent="1">
+          <mxGeometry x="68" y="555" width="195" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_ui_actions" value="UI actions&lt;br&gt;submit forms&lt;br&gt;filter/search/paginate&lt;br&gt;create/edit/delete/move task" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="65" y="670" width="200" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ov_startup" value="app.ts startup&lt;br&gt;dotenv + Zod env validation&lt;br&gt;Prisma singleton&lt;br&gt;Redis singleton&lt;br&gt;import email.worker&lt;br&gt;scheduleArchiveCron() sau listen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="360" y="155" width="330" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_middleware" value="Global middleware&lt;br&gt;cors() - express.json()&lt;br&gt;pino-http logger&lt;br&gt;Prometheus metricsMiddleware&lt;br&gt;express.static(public)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="360" y="300" width="330" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_routes" value="Route dispatcher&lt;br&gt;GET /health public&lt;br&gt;GET /metrics public&lt;br&gt;/auth public + logout protected&lt;br&gt;/users authenticated/admin&lt;br&gt;/tasks authenticated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="360" y="445" width="330" height="122" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_auth_mw" value="Route middleware&lt;br&gt;validate() dùng Zod&lt;br&gt;authenticate() verify JWT access&lt;br&gt;authorize('ADMIN') cho DELETE /users/:id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="360" y="610" width="330" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_errors" value="globalErrorHandler&lt;br&gt;Zod 400&lt;br&gt;Prisma P2002 409&lt;br&gt;Prisma P2025 404&lt;br&gt;JWT 401&lt;br&gt;custom statusCode&lt;br&gt;fallback 500" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="360" y="745" width="330" height="125" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ov_auth_service" value="auth.service&lt;br&gt;register/login/refresh/logout&lt;br&gt;bcrypt hash/compare&lt;br&gt;JWT access + refresh&lt;br&gt;JTI cho multi-device" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="165" width="285" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_user_service" value="user.service&lt;br&gt;GET /users/me&lt;br&gt;PUT /users/me&lt;br&gt;DELETE /users/:id admin&lt;br&gt;exclude passwordHash khi trả profile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="810" y="310" width="285" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_task_service" value="task.service&lt;br&gt;list/detail/create/update/delete&lt;br&gt;ownership isolation theo userId&lt;br&gt;cache-aside GET /tasks&lt;br&gt;invalidate cache khi ghi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="445" width="285" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_cache_helper" value="cache.helper&lt;br&gt;SMEMBERS user_cache_keys:userId&lt;br&gt;DEL từng task-list cache key&lt;br&gt;DEL set tracking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="810" y="595" width="285" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_prisma_client" value="Prisma Client&lt;br&gt;User / Task / TaskArchive&lt;br&gt;transactions cho archive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#064e3b;" vertex="1" parent="1">
+          <mxGeometry x="810" y="720" width="285" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ov_postgres" value="PostgreSQL&lt;br&gt;users&lt;br&gt;tasks&lt;br&gt;tasks_archive" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="165" width="160" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_redis" value="Redis&lt;br&gt;refresh_token:user:jti&lt;br&gt;task list cache&lt;br&gt;user_cache_keys sets&lt;br&gt;BullMQ backing store" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="165" width="160" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_email_queue" value="email-queue&lt;br&gt;send-welcome-email&lt;br&gt;attempts 3&lt;br&gt;exponential backoff" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="350" width="165" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_email_worker" value="email.worker&lt;br&gt;Worker concurrency 5&lt;br&gt;Nodemailer SMTP&lt;br&gt;nếu thiếu SMTP thì console log&lt;br&gt;completed/failed logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#f97316;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="342" width="165" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_archive_queue" value="archive-queue&lt;br&gt;repeat pattern 0 0 * * *&lt;br&gt;daily midnight" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="505" width="165" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_archive_worker" value="archive.cron Worker&lt;br&gt;query DONE + updatedAt &lt;= 30 ngày&lt;br&gt;transaction: createMany TaskArchive&lt;br&gt;deleteMany Task" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#f97316;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="500" width="170" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_prom" value="Prometheus&lt;br&gt;scrape /metrics mỗi 5s&lt;br&gt;prom-client default + HTTP metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde68a;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="670" width="165" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_grafana" value="Grafana&lt;br&gt;port 3000&lt;br&gt;dashboard đọc Prometheus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="675" width="165" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_docker" value="Docker Compose&lt;br&gt;api:8000&lt;br&gt;postgres:5432&lt;br&gt;redis:6379&lt;br&gt;prometheus:9090&lt;br&gt;grafana:3000" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="805" width="250" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ov_e_browser_api" value="HTTP fetch&lt;br&gt;/auth /users /tasks&lt;br&gt;/health /metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="ov_browser" target="ov_middleware">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_local_refresh" value="tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="ov_localstorage" target="ov_spa_refresh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_static" value="GET /" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#0284c7;fontColor=#075985;" edge="1" parent="1" source="ov_static" target="ov_middleware">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_mid_routes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="ov_middleware" target="ov_routes">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_routes_authmw" value="protected routes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontColor=#334155;" edge="1" parent="1" source="ov_routes" target="ov_auth_mw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_routes_authservice" value="/auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="ov_routes" target="ov_auth_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_routes_userservice" value="/users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#0284c7;fontColor=#075985;" edge="1" parent="1" source="ov_routes" target="ov_user_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_routes_taskservice" value="/tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="ov_routes" target="ov_task_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_error" value="next(err)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ef4444;fontColor=#7f1d1d;" edge="1" parent="1" source="ov_auth_mw" target="ov_errors">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_auth_db" value="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="ov_auth_service" target="ov_postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_user_db" value="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#0284c7;fontColor=#075985;" edge="1" parent="1" source="ov_user_service" target="ov_postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_task_db" value="tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="ov_task_service" target="ov_postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_auth_redis" value="refresh-token state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;fontColor=#7f1d1d;" edge="1" parent="1" source="ov_auth_service" target="ov_redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_task_cache" value="GET cache + invalidate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ca8a04;fontColor=#713f12;" edge="1" parent="1" source="ov_task_service" target="ov_cache_helper">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_cache_redis" value="Redis keys/sets" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;fontColor=#7f1d1d;" edge="1" parent="1" source="ov_cache_helper" target="ov_redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_prisma_db" value="ORM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#10b981;fontColor=#064e3b;" edge="1" parent="1" source="ov_prisma_client" target="ov_postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_auth_emailq" value="register adds job" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;fontColor=#78350f;" edge="1" parent="1" source="ov_auth_service" target="ov_email_queue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_emailq_redis" value="BullMQ storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;fontColor=#7f1d1d;" edge="1" parent="1" source="ov_email_queue" target="ov_redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_emailq_worker" value="consume" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#f97316;fontColor=#7c2d12;" edge="1" parent="1" source="ov_email_queue" target="ov_email_worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_archiveq_worker" value="consume daily" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#f97316;fontColor=#7c2d12;" edge="1" parent="1" source="ov_archive_queue" target="ov_archive_worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_archive_db" value="read/write transaction" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;fontColor=#7c2d12;" edge="1" parent="1" source="ov_archive_worker" target="ov_postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_metrics" value="GET /metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#d97706;fontColor=#78350f;" edge="1" parent="1" source="ov_prom" target="ov_routes">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ov_e_grafana" value="datasource" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;fontColor=#7c2d12;" edge="1" parent="1" source="ov_grafana" target="ov_prom">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="auth-user-flow" name="02 - Auth User Frontend">
+    <mxGraphModel dx="2100" dy="1250" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="au_title" value="Luồng Auth, User và tự động refresh token trên Frontend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_client_lane" value="Browser SPA" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="300" height="1080" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_api_lane" value="Route + Middleware" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#f8fafc;strokeColor=#64748b;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="380" y="90" width="360" height="1080" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_service_lane" value="Controller + Service" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="780" y="90" width="410" height="1080" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_data_lane" value="Data / Async" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#fff7ed;strokeColor=#f97316;fontStyle=1;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="90" width="580" height="1080" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_reg_start" value="User mở tab Create Account&lt;br&gt;nhập name/email/password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="230" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_post" value="POST /auth/register&lt;br&gt;JSON body" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="430" y="150" width="250" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_validate" value="validate({ body: RegisterSchema })&lt;br&gt;email format, password min 6, name max 100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="430" y="240" width="250" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_service" value="registerController -&gt; authService.register()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="165" width="300" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_find" value="Prisma user.findUnique({ email })" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="140" width="230" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_exists" value="Email đã tồn tại?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="230" width="180" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_conflict" value="Throw Error statusCode 409&lt;br&gt;globalErrorHandler trả CONFLICT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="224" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_hash" value="bcrypt.hash(password, 10)&lt;br&gt;Prisma user.create()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="830" y="250" width="300" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_tokens" value="generateTokens(user.id, role)&lt;br&gt;access JWT: userId, role, jti&lt;br&gt;refresh JWT: userId, jti" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="830" y="345" width="300" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_redis" value="Redis SET refresh_token:userId:jti = valid&lt;br&gt;EX 7 ngày" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="350" width="240" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_queue" value="BullMQ emailQueue.add(send-welcome-email)&lt;br&gt;attempts 3, exponential backoff" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="345" width="220" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_reg_response" value="201 response&lt;br&gt;user + accessToken + refreshToken&lt;br&gt;SPA lưu localStorage rồi render dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="345" width="230" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_login_start" value="Login form submit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="520" width="230" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_login_route" value="POST /auth/login&lt;br&gt;validate LoginSchema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="430" y="510" width="250" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_login_service" value="authService.login()&lt;br&gt;find user by email&lt;br&gt;bcrypt.compare password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="500" width="300" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_login_valid" value="Credential hợp lệ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="500" width="185" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_login_fail" value="401&lt;br&gt;Email hoặc mật khẩu không chính xác" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="490" width="205" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_login_success" value="Generate token pair&lt;br&gt;Redis SET refresh token TTL 7 ngày&lt;br&gt;200 response user + tokens" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="830" y="625" width="300" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_login_store" value="SPA lưu tokens/user&lt;br&gt;fetchTasks() tải board" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="70" y="625" width="230" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_refresh_start" value="Request API bất kỳ nhận 401&lt;br&gt;access token hết hạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="785" width="230" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_route" value="POST /auth/refresh&lt;br&gt;validate RefreshSchema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="430" y="780" width="250" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_verify" value="authService.refresh()&lt;br&gt;jwt.verify(refreshToken, JWT_REFRESH_SECRET)&lt;br&gt;lấy userId + jti" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="830" y="760" width="300" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_get" value="Redis GET refresh_token:userId:jti" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="760" width="250" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_valid" value="Token còn valid trong Redis?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="875" width="180" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_fail" value="401&lt;br&gt;refresh invalid/revoked&lt;br&gt;SPA clearTokens() + reload" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="885" width="205" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_rotate" value="Refresh-token rotation&lt;br&gt;Redis DEL old jti&lt;br&gt;Prisma find user&lt;br&gt;generate new pair&lt;br&gt;Redis SET new jti TTL 7 ngày" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="900" width="300" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_refresh_retry" value="SPA setTokens()&lt;br&gt;retry original request với access token mới" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="915" width="230" height="74" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_user_routes" value="User routes&lt;br&gt;router.use(authenticate)&lt;br&gt;GET /users/me -&gt; getMe&lt;br&gt;PUT /users/me -&gt; update name/password&lt;br&gt;DELETE /users/:id -&gt; authorize ADMIN + delete cascade tasks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="430" y="1030" width="365" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_user_service" value="user.service&lt;br&gt;Prisma user.findUnique/update/delete&lt;br&gt;passwordHash không trả về client&lt;br&gt;bcrypt hash password mới nếu update" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="850" y="1030" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_user_db" value="PostgreSQL users&lt;br&gt;delete user cascade Task + TaskArchive qua relation" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1030" width="250" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_email_worker" value="email.worker&lt;br&gt;consume email-queue&lt;br&gt;sendEmail() qua SMTP nếu cấu hình&lt;br&gt;nếu không: console log&lt;br&gt;failed/completed ghi Pino log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#f97316;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="600" width="230" height="112" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="au_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="au_reg_start" target="au_reg_post">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="au_reg_post" target="au_reg_validate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e3" value="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="au_reg_validate" target="au_reg_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;" edge="1" parent="1" source="au_reg_service" target="au_reg_find">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;" edge="1" parent="1" source="au_reg_find" target="au_reg_exists">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e6" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ef4444;fontColor=#7f1d1d;" edge="1" parent="1" source="au_reg_exists" target="au_reg_conflict">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e7" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="au_reg_exists" target="au_reg_hash">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;" edge="1" parent="1" source="au_reg_hash" target="au_reg_tokens">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e9" value="store refresh state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;fontColor=#7f1d1d;" edge="1" parent="1" source="au_reg_tokens" target="au_reg_redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e10" value="async email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;fontColor=#78350f;" edge="1" parent="1" source="au_reg_tokens" target="au_reg_queue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e11" value="response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="au_reg_tokens" target="au_reg_response">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="au_login_start" target="au_login_route">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;" edge="1" parent="1" source="au_login_route" target="au_login_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;" edge="1" parent="1" source="au_login_service" target="au_login_valid">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e15" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ef4444;fontColor=#7f1d1d;" edge="1" parent="1" source="au_login_valid" target="au_login_fail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e16" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="au_login_valid" target="au_login_success">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e17" value="response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="au_login_success" target="au_login_store">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0284c7;" edge="1" parent="1" source="au_refresh_start" target="au_refresh_route">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;" edge="1" parent="1" source="au_refresh_route" target="au_refresh_verify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;" edge="1" parent="1" source="au_refresh_verify" target="au_refresh_get">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;" edge="1" parent="1" source="au_refresh_get" target="au_refresh_valid">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e22" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ef4444;fontColor=#7f1d1d;" edge="1" parent="1" source="au_refresh_valid" target="au_refresh_fail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e23" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="au_refresh_valid" target="au_refresh_rotate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e24" value="new tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="au_refresh_rotate" target="au_refresh_retry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e25" value="jobs processed later" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#f97316;fontColor=#7c2d12;dashed=1;" edge="1" parent="1" source="au_reg_queue" target="au_email_worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#0284c7;" edge="1" parent="1" source="au_user_routes" target="au_user_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="au_e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;" edge="1" parent="1" source="au_user_service" target="au_user_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="task-cache-archive" name="03 - Task Cache Archive">
+    <mxGraphModel dx="2200" dy="1350" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1350" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tc_title" value="Luồng Task CRUD, cache-aside Redis và archive cron" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_lane_api" value="API route layer" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#f8fafc;strokeColor=#64748b;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="330" height="1160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_lane_service" value="task.service + cache.helper" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="410" y="90" width="480" height="1160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_lane_redis" value="Redis" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#fff1f2;strokeColor=#dc2626;fontStyle=1;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="930" y="90" width="330" height="1160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_lane_pg" value="PostgreSQL / Prisma" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#fff7ed;strokeColor=#f97316;fontStyle=1;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="90" width="330" height="1160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_lane_bg" value="Background archive" style="swimlane;html=1;whiteSpace=wrap;startSize=30;rounded=1;fillColor=#fefce8;strokeColor=#ca8a04;fontStyle=1;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="1670" y="90" width="280" height="1160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_route_all" value="tasks.routes&lt;br&gt;router.use(authenticate)&lt;br&gt;mọi task endpoint cần Bearer access token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="145" width="250" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_get_route" value="GET /tasks&lt;br&gt;validate QueryTaskSchema&lt;br&gt;page default 1, limit default 10&lt;br&gt;status TODO/DOING/DONE&lt;br&gt;priority parse int" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="70" y="280" width="250" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_get_controller" value="getTasksController&lt;br&gt;taskService.getTasks(userId, query)&lt;br&gt;trả data + meta pagination" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="282" width="340" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_cache_key" value="Build cacheKey&lt;br&gt;tasks:user:userId:page:p:limit:l:status:s:priority:p&lt;br&gt;ALL nếu không filter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="450" y="395" width="340" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_redis_get" value="Redis GET cacheKey" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="390" width="220" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_hit" value="Cache hit?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="500" width="180" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_return_cached" value="JSON.parse(cachedData)&lt;br&gt;return ngay&lt;br&gt;không chạm DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="450" y="520" width="340" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_db_query" value="Cache miss&lt;br&gt;skip = (page - 1) * limit&lt;br&gt;where userId + optional status/priority&lt;br&gt;Promise.all(findMany order createdAt desc, count)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="490" width="250" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_store_cache" value="Redis SET cacheKey JSON EX 60s&lt;br&gt;Redis SADD user_cache_keys:userId cacheKey" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="970" y="635" width="250" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_get_response" value="Response 200&lt;br&gt;data: tasks&lt;br&gt;meta: page, limit, totalCount, totalPages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="645" width="250" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_detail_route" value="GET /tasks/:id&lt;br&gt;validate UUID param" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#3730a3;" vertex="1" parent="1">
+          <mxGeometry x="70" y="795" width="250" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_detail_service" value="getTaskById(taskId, userId)&lt;br&gt;Prisma findUnique&lt;br&gt;nếu missing -&gt; 404&lt;br&gt;nếu task.userId khác -&gt; 403&lt;br&gt;nếu đúng owner -&gt; trả task" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="450" y="780" width="340" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_detail_db" value="tasks table&lt;br&gt;findUnique(id)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="790" width="230" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_write_route" value="POST /tasks&lt;br&gt;PUT /tasks/:id&lt;br&gt;DELETE /tasks/:id&lt;br&gt;validate body/params bằng Zod" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="945" width="250" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_write_service" value="Create&lt;br&gt;Prisma task.create userId từ JWT&lt;br&gt;&lt;br&gt;Update/Delete&lt;br&gt;findUnique -&gt; check ownership&lt;br&gt;missing 404, wrong owner 403&lt;br&gt;Prisma update/delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="450" y="935" width="340" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_write_db" value="tasks table&lt;br&gt;create/update/delete" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="945" width="230" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_invalidate" value="invalidateUserTaskCache(userId)&lt;br&gt;SMEMBERS user_cache_keys:userId&lt;br&gt;DEL các cacheKey đã track&lt;br&gt;DEL user_cache_keys:userId" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1105" width="340" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_invalidate_redis" value="Redis cache invalidation&lt;br&gt;xóa list cache của riêng user đó&lt;br&gt;tránh dùng KEYS blocking command" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1100" width="270" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_write_response" value="Response&lt;br&gt;POST 201 task mới&lt;br&gt;PUT 200 task mới cập nhật&lt;br&gt;DELETE 200 message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e40af;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1100" width="250" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_bulk_note" value="Ghi chú triển khai&lt;br&gt;bulkCreateTasks() có trong service&lt;br&gt;nhưng task.routes.ts hiện chưa expose endpoint /tasks/bulk" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="1090" width="255" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_schedule" value="app.listen()&lt;br&gt;scheduleArchiveCron()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="145" width="210" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_archive_add" value="archiveQueue.add()&lt;br&gt;job archive-completed-tasks&lt;br&gt;repeat: 0 0 * * *" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="255" width="220" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_archive_worker" value="archiveWorker concurrency 1&lt;br&gt;tính thirtyDaysAgo&lt;br&gt;query tasks DONE + updatedAt &lt;= thirtyDaysAgo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="405" width="220" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_archive_decision" value="Có task cần archive?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="545" width="180" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_archive_none" value="Không có task&lt;br&gt;logger.info No tasks to archive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1698" y="700" width="215" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_archive_tx" value="Prisma transaction&lt;br&gt;taskArchive.createMany() copy fields&lt;br&gt;task.deleteMany() xóa bản gốc&lt;br&gt;logger.info Archived N tasks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="680" width="280" height="104" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tc_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="tc_route_all" target="tc_get_route">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#16a34a;" edge="1" parent="1" source="tc_get_route" target="tc_get_controller">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;" edge="1" parent="1" source="tc_get_controller" target="tc_cache_key">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;" edge="1" parent="1" source="tc_cache_key" target="tc_redis_get">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;" edge="1" parent="1" source="tc_redis_get" target="tc_hit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e6" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="tc_hit" target="tc_return_cached">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e7" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;fontColor=#7c2d12;" edge="1" parent="1" source="tc_hit" target="tc_db_query">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e8" value="result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;fontColor=#7f1d1d;" edge="1" parent="1" source="tc_db_query" target="tc_store_cache">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e9" value="return result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="tc_store_cache" target="tc_get_response">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e10" value="return cached" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;fontColor=#1e40af;" edge="1" parent="1" source="tc_return_cached" target="tc_get_response">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#0284c7;" edge="1" parent="1" source="tc_detail_route" target="tc_detail_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;" edge="1" parent="1" source="tc_detail_service" target="tc_detail_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#16a34a;" edge="1" parent="1" source="tc_write_route" target="tc_write_service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;" edge="1" parent="1" source="tc_write_service" target="tc_write_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e15" value="after DB write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ca8a04;fontColor=#713f12;" edge="1" parent="1" source="tc_write_service" target="tc_invalidate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;" edge="1" parent="1" source="tc_invalidate" target="tc_invalidate_redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563eb;" edge="1" parent="1" source="tc_invalidate" target="tc_write_response">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;" edge="1" parent="1" source="tc_schedule" target="tc_archive_add">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e19" value="BullMQ repeat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ca8a04;fontColor=#713f12;" edge="1" parent="1" source="tc_archive_add" target="tc_archive_worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;" edge="1" parent="1" source="tc_archive_worker" target="tc_archive_decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e21" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;fontColor=#334155;" edge="1" parent="1" source="tc_archive_decision" target="tc_archive_none">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_e22" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;fontColor=#7c2d12;" edge="1" parent="1" source="tc_archive_decision" target="tc_archive_tx">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="data-ops" name="04 - Data Ops CI">
+    <mxGraphModel dx="1900" dy="1150" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="do_title" value="Mô hình dữ liệu, vận hành Docker và CI/CD" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="850" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="do_user" value="User&lt;br&gt;id UUID PK&lt;br&gt;email unique&lt;br&gt;name varchar(100)?&lt;br&gt;password_hash&lt;br&gt;role USER/ADMIN&lt;br&gt;created_at&lt;br&gt;updated_at" style="swimlane;html=1;whiteSpace=wrap;startSize=28;rounded=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="270" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_task" value="Task&lt;br&gt;id UUID PK&lt;br&gt;title varchar(255)&lt;br&gt;description text?&lt;br&gt;status TODO/DOING/DONE&lt;br&gt;priority int default 1&lt;br&gt;due_date?&lt;br&gt;user_id FK&lt;br&gt;created_at / updated_at&lt;br&gt;indexes: userId, status, createdAt" style="swimlane;html=1;whiteSpace=wrap;startSize=28;rounded=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="500" y="100" width="300" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_archive" value="TaskArchive&lt;br&gt;id UUID PK&lt;br&gt;original_id&lt;br&gt;title / description&lt;br&gt;status / priority&lt;br&gt;user_id FK&lt;br&gt;archived_at default now&lt;br&gt;created_at / updated_at&lt;br&gt;index: userId" style="swimlane;html=1;whiteSpace=wrap;startSize=28;rounded=1;fillColor=#fff7ed;strokeColor=#f97316;fontStyle=1;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="950" y="110" width="300" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_redis_keys" value="Redis keyspace&lt;br&gt;refresh_token:userId:jti -&gt; valid, TTL 7d&lt;br&gt;tasks:user:userId:page:limit:status:priority -&gt; JSON, TTL 60s&lt;br&gt;user_cache_keys:userId -&gt; Set(cache keys)&lt;br&gt;BullMQ queue state cho email-queue/archive-queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="440" width="520" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_metrics" value="Observability&lt;br&gt;pino-http log mọi request&lt;br&gt;prom-client collectDefaultMetrics&lt;br&gt;http_requests_total labels: method, route, status_code&lt;br&gt;http_request_duration_seconds histogram&lt;br&gt;GET /metrics expose Prometheus format" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="440" width="520" height="125" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="do_docker_title" value="Docker Compose runtime" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="80" y="630" width="300" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_dc_api" value="api service&lt;br&gt;build Dockerfile&lt;br&gt;node dist/app.js&lt;br&gt;port 8000&lt;br&gt;env DATABASE_URL, REDIS_HOST, JWT secrets&lt;br&gt;depends_on postgres + redis healthy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="685" width="280" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_dc_pg" value="postgres service&lt;br&gt;postgres:16-alpine&lt;br&gt;port 5432&lt;br&gt;volume pgdata&lt;br&gt;healthcheck pg_isready" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fed7aa;strokeColor=#ea580c;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="690" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_dc_redis" value="redis service&lt;br&gt;redis:7-alpine&lt;br&gt;port 6379&lt;br&gt;healthcheck redis-cli ping" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="740" y="690" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_dc_prom" value="prometheus service&lt;br&gt;prom/prometheus:v2.55.0&lt;br&gt;port 9090&lt;br&gt;scrape target api:8000&lt;br&gt;metrics_path /metrics&lt;br&gt;scrape interval 5s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="685" width="260" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_dc_grafana" value="grafana service&lt;br&gt;grafana/grafana:latest&lt;br&gt;port 3000&lt;br&gt;admin password admin&lt;br&gt;depends_on prometheus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#f97316;fontColor=#7c2d12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="690" width="240" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="do_build_title" value="Build image" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="80" y="880" width="300" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_dockerfile" value="Dockerfile multi-stage&lt;br&gt;builder: node:20-alpine, npm ci, copy source, npm run build, prisma generate&lt;br&gt;runner: npm ci --only=production, copy dist, .prisma, prisma, public&lt;br&gt;EXPOSE 8000, CMD node dist/app.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#075985;" vertex="1" parent="1">
+          <mxGeometry x="80" y="930" width="600" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_ci" value="GitHub Actions CI/CD&lt;br&gt;trigger: push/pull_request main&lt;br&gt;services: postgres test DB + redis&lt;br&gt;steps: checkout, setup Node 20 cache npm, npm ci, npm run lint, prisma migrate dev, npm run test, docker build task-management-api:${{ github.sha }}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#3730a3;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="920" width="560" height="122" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_shutdown" value="Graceful shutdown&lt;br&gt;SIGTERM/SIGINT&lt;br&gt;server.close()&lt;br&gt;disconnectDatabase()&lt;br&gt;redis.quit()&lt;br&gt;force exit sau 10s nếu treo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="920" width="230" height="122" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="do_e_user_task" value="1 user có nhiều tasks&lt;br&gt;onDelete Cascade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#16a34a;fontColor=#14532d;" edge="1" parent="1" source="do_user" target="do_task">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_user_archive" value="1 user có nhiều archivedTasks&lt;br&gt;onDelete Cascade" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#f97316;fontColor=#7c2d12;" edge="1" parent="1" source="do_user" target="do_archive">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_archive" value="cron copy DONE &gt;= 30 ngày&lt;br&gt;rồi xóa task gốc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;strokeWidth=2;strokeColor=#d97706;fontColor=#78350f;" edge="1" parent="1" source="do_task" target="do_archive">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_api_pg" value="DATABASE_URL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ea580c;fontColor=#7c2d12;" edge="1" parent="1" source="do_dc_api" target="do_dc_pg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_api_redis" value="REDIS_HOST=redis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#dc2626;fontColor=#7f1d1d;" edge="1" parent="1" source="do_dc_api" target="do_dc_redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_prom_api" value="scrape /metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#d97706;fontColor=#78350f;" edge="1" parent="1" source="do_dc_prom" target="do_dc_api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_grafana_prom" value="dashboard datasource" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#f97316;fontColor=#7c2d12;" edge="1" parent="1" source="do_dc_grafana" target="do_dc_prom">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="do_e_ci_build" value="docker build" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6366f1;fontColor=#3730a3;" edge="1" parent="1" source="do_ci" target="do_dockerfile">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
